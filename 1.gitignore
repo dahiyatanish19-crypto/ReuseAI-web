@@ -1,0 +1,19 @@
+# Python & Flask
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.venv/
+instance/
+*.db
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# System
+Thumbs.db
+.DS_Store
