@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♻ ReUSEAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  * {margin: 0; padding: 0; box-sizing: border-box;}
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #a8e063, #56ab2f);
+    color: #333;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  nav {
+    margin-top: 8px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  nav a:hover, nav a.active {
+    color: #c8e6c9;
+    text-decoration: underline;
+  }
+
+  /* ===== HOME ===== */
+  #home {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, rgba(56,160,50,0.85), rgba(34,139,34,0.75)),
+                url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80') center/cover;
+  }
+
+  #home h1 { font-size: 3rem; letter-spacing: 1px; }
+  #home p { font-size: 1.2rem; max-width: 600px; margin: 15px auto; }
+
+  .cta-btn {
+    margin-top: 25px;
+    background: #fff;
+    color: #2e7d32;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+
+  .cta-btn:hover {
+    background: #2e7d32;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  /* ===== CONTENT SECTIONS ===== */
+  section {
+    padding: 60px 30px;
+    width: 90%;
+    margin: 80px auto; /* increased margin for cleaner top spacing */
+    background: rgba(255,255,255,0.95);
+    border-radius: 30px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    scroll-margin-top: 100px; /* <--- key fix */
+  }
+
+  .reuse-header, h2 {
+    text-align: center;
+    color: #2e7d32;
+    margin-bottom: 20px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.5fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .left, .center, .right {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  .center input[type="file"] {
+    display: block;
+    margin: 20px auto;
+  }
+
+  .analyze-btn {
+    display: inline-block;
+    background: #2e7d32;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(46,125,50,0.3);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .analyze-btn:hover {
+    background: #256828;
+    transform: scale(1.05);
+  }
+
+  #loader {
+    display: none;
+    margin-top: 15px;
+    font-style: italic;
+    color: #555;
+  }
+
+  .suggestion {
+    background: #e8f5e9;
+    border-left: 5px solid #43a047;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .summary {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ===== FEEDBACK ===== */
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 400px;
+    margin: auto;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: 'Poppins';
+  }
+
+  button.submit-btn {
+    background: #43a047;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  button.submit-btn:hover { background: #2e7d32; }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .credits {
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+
+<body>
+
+  <header>
+    ♻ ReUSEAI
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#reuse">ReUSE Now</a>
+      <a href="#how">How It Works</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home">
+    <h1>Turn Waste into Wonder 🌍</h1>
+    <p>ReUSEAI helps you discover creative and sustainable ways to reuse or recycle objects using AI-powered vision.</p>
+    <button class="cta-btn" onclick="document.getElementById('reuse').scrollIntoView({behavior:'smooth'})">
+      Try It Now
+    </button>
+  </section>
+
+  <!-- REUSE NOW -->
+  <section id="reuse">
+    <div class="reuse-header">
+      <h2>♻ ReUSE Now</h2>
+      <p>Upload an image and let AI suggest creative ways to recycle or reuse it!</p>
+    </div>
+
+    <div class="container">
+      <div class="left">
+        <h3>Why ReUSEAI?</h3>
+        <p>Empowering young innovators to build sustainable habits through AI-powered recycling.</p>
+      </div>
+
+      <div class="center">
+        <h3>Upload or Select an Image</h3>
+        <input type="file" id="fileInput" accept="image/*">
+        <button class="analyze-btn" onclick="analyzeImage()">Analyze & Suggest</button>
+        <p id="loader">⏳ Analyzing your image... please wait.</p>
+      </div>
+
+      <div class="right">
+        <h3>AI Suggestions</h3>
+        <div id="result">Upload an image and click Analyze to see ideas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <h2>How It Works</h2>
+    <p class="summary">
+      ReUSEAI uses advanced image recognition and natural language processing to identify everyday objects 
+      and suggest practical, creative ways to reuse them. The project blends sustainability and technology, 
+      demonstrating how AI can promote environmental awareness while encouraging innovation.
+    </p>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Share Your Feedback</h2>
+    <form onsubmit="alert('Feedback submitted successfully!'); return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Feedback..." required></textarea>
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 ReUSEAI | Built by Students for a Sustainable Future</p>
+    <div class="credits">
+      <strong>Team Members:</strong><br>
+      1️⃣ TANISH DAHIYA &nbsp;&nbsp; 2️⃣ SARTHAK GUPTA &nbsp;&nbsp; 3️⃣ SAIANSH KHURANA
+    </div>
+  </footer>
+
+<script>
+  // highlight nav link
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll("nav a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 150; // offset for sticky header
+      if (scrollY >= sectionTop) current = section.getAttribute("id");
+    });
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === "#" + current) link.classList.add("active");
+    });
+  });
+
+  // image analysis
+  async function analyzeImage() {
+    const fileInput = document.getElementById("fileInput");
+    const loader = document.getElementById("loader");
+    const resultDiv = document.getElementById("result");
+
+    if (!fileInput.files[0]) {
+      alert("Please select an image first.");
+      return;
+    }
+
+    loader.style.display = "block";
+    resultDiv.innerHTML = "";
+
+    const formData = new FormData();
+    formData.append("image", fileInput.files[0]);
+
+    try {
+      const res = await fetch("http://127.0.0.1:5000/analyze", {
+        method: "POST",
+        body: formData
+      });
+
+      loader.style.display = "none";
+
+      if (!res.ok) throw new Error("Server error. Ensure server.py is running.");
+
+      const data = await res.json();
+
+      if (data.result) {
+        const lines = data.result.split(/\d+\.\s*/).filter(Boolean);
+        resultDiv.innerHTML = "";
+        lines.forEach(line => {
+          const div = document.createElement("div");
+          div.className = "suggestion";
+          div.innerText = "♻ " + line.trim();
+          resultDiv.appendChild(div);
+        });
+      } else {
+        resultDiv.innerHTML = "❌ Error: " + (data.error || "Unknown issue.");
+      }
+    } catch (err) {
+      loader.style.display = "none";
+      resultDiv.innerHTML = "❌ Error: " + err.message;
+      console.error(err);
+    }
+  }
+</script>
+
+</body>
+</html>
